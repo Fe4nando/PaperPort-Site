@@ -77,40 +77,24 @@
   .hero .fine, .fine{color:var(--muted); font-size:12px; max-width:none; letter-spacing:-.01em; margin:18px 0 0}
   .fine .dot{color:var(--line)}
 
-  /* ---------- mockup (the "product render") ---------- */
-  .mock{
-    background:var(--surface); border-radius:28px; box-shadow:0 0 0 1px var(--line-soft);
-    overflow:hidden; max-width:720px; margin:64px auto 0; text-align:left;
+  /* ---------- app screenshots ---------- */
+  .shot{margin:0}
+  .shot img{display:block; width:100%; height:auto}
+  .hero-shot{
+    max-width:960px; margin:64px auto 0; border-radius:28px; overflow:hidden;
+    box-shadow:0 0 0 1px var(--line-soft);
   }
-  .mock-bar{
-    display:flex; align-items:center; gap:6px; padding:12px 16px; border-bottom:1px solid var(--line-soft);
+  .shots{display:grid; grid-template-columns:repeat(2,1fr); gap:20px; margin-top:20px}
+  .shot-card{
+    margin:0; background:var(--mist); border-radius:28px; padding:28px 28px 0;
+    display:flex; flex-direction:column; overflow:hidden;
   }
-  .mock-bar i{width:9px; height:9px; border-radius:50%; background:var(--line)}
-  .mock-body{display:grid; grid-template-columns:120px 1fr; min-height:300px; font-size:.72rem; letter-spacing:0}
-  .mock-side{background:var(--mist); border-right:1px solid var(--line-soft); padding:14px 10px}
-  .mock-brand{display:flex; align-items:center; gap:6px; margin-bottom:16px; font-weight:600; font-size:.76rem}
-  .mock-brand i{width:14px; height:14px; border-radius:4px; background:var(--pricing)}
-  .mock-nav-item{
-    padding:7px 8px; border-radius:7px; margin-bottom:5px; color:var(--muted); font-weight:500;
+  .shot-card h3{margin:0 0 8px; font-size:24px; font-weight:600; line-height:1.17; letter-spacing:.009em}
+  .shot-card p{margin:0 0 24px; color:var(--muted); font-size:17px; line-height:1.24}
+  .shot-card img{
+    display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; object-position:top left;
+    margin-top:auto; border-radius:16px 16px 0 0; box-shadow:0 0 0 1px var(--line-soft);
   }
-  .mock-nav-item.on{background:#e8f1fc; color:var(--primary)}
-  .mock-main{padding:18px}
-  .mock-steps{display:flex; align-items:center; gap:6px; margin-bottom:16px}
-  .mock-step{
-    width:20px; height:20px; border-radius:50%; display:flex; align-items:center; justify-content:center;
-    font-weight:600; font-size:.62rem; background:#e8f1fc; color:var(--primary);
-  }
-  .mock-step.done{background:var(--pricing); color:#fff}
-  .mock-step-line{flex:1; height:1px; background:var(--line)}
-  .mock-h{font-weight:600; font-size:.86rem; margin-bottom:3px}
-  .mock-sub{color:var(--muted); margin-bottom:14px}
-  .mock-chips{display:flex; flex-wrap:wrap; gap:6px}
-  .mock-chip{
-    border:1px solid var(--line); border-radius:10px; padding:8px 10px; width:calc(50% - 3px);
-  }
-  .mock-chip.sel{border-color:var(--pricing); background:#f5f9fe}
-  .mock-chip b{display:block; font-size:.72rem; font-weight:600}
-  .mock-chip span{color:var(--muted); font-size:.62rem}
 
   /* ---------- sections ---------- */
   .section{padding:90px 0}
@@ -191,7 +175,7 @@
     .hero p{font-size:19px}
     .section{padding:64px 0}
     .section-head h2, .cta h2{font-size:40px}
-    .steps, .list{grid-template-columns:1fr}
+    .steps, .list, .shots{grid-template-columns:1fr}
     nav.top-links{gap:16px}
     .cta{padding:44px 26px}
     .release-summary{flex-wrap:wrap; gap:8px 12px}
@@ -200,6 +184,7 @@
   @media(max-width:560px){
     nav.top-links a:not(.nav-cta){display:none}
     .hero h1{font-size:40px}
+    .hero-shot{border-radius:16px; margin-top:40px}
   }
 </style>
 </head>
@@ -231,33 +216,9 @@
       <p class="fine">Windows 10+ <span class="dot">·</span> Google sign-in to use <span class="dot">·</span> No card required</p>
     </div>
 
-    <div class="mock">
-      <div class="mock-bar"><i></i><i></i><i></i></div>
-      <div class="mock-body">
-        <div class="mock-side">
-          <div class="mock-brand"><i></i>PaperPort</div>
-          <div class="mock-nav-item on">Download Papers</div>
-          <div class="mock-nav-item">My Downloads</div>
-          <div class="mock-nav-item">Settings</div>
-        </div>
-        <div class="mock-main">
-          <div class="mock-steps">
-            <div class="mock-step done">1</div><div class="mock-step-line"></div>
-            <div class="mock-step">2</div><div class="mock-step-line"></div>
-            <div class="mock-step">3</div><div class="mock-step-line"></div>
-            <div class="mock-step">4</div>
-          </div>
-          <div class="mock-h">Select subject</div>
-          <div class="mock-sub">A-Level · Cambridge International</div>
-          <div class="mock-chips">
-            <div class="mock-chip sel"><b>Mathematics</b><span>9709</span></div>
-            <div class="mock-chip"><b>Physics</b><span>9702</span></div>
-            <div class="mock-chip"><b>Chemistry</b><span>9701</span></div>
-            <div class="mock-chip sel"><b>Biology</b><span>9700</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
+    <figure class="shot hero-shot">
+      <img src="images/app-download.png" width="1280" height="860" alt="PaperPort's download screen: pick sessions from a year grid, then papers, variants and what to include">
+    </figure>
   </section>
 
   <section class="section" id="how">
@@ -286,6 +247,16 @@
         <p>Every Question Paper you picked becomes one file, every Mark Scheme
         another — ready to print.</p>
       </div>
+    </div>
+    <div class="shots">
+      <figure class="shot-card">
+        <figcaption><h3>Watch it work</h3><p>A live progress ring while PaperPort fetches and combines your papers. Keep using your computer.</p></figcaption>
+        <img src="images/app-progress.png" width="792" height="619" alt="PaperPort progress screen showing 50% while getting your papers">
+      </figure>
+      <figure class="shot-card">
+        <figcaption><h3>Everything in one place</h3><p>My Downloads groups your combined PDFs by subject, ready to open or show in a folder.</p></figcaption>
+        <img src="images/app-my-downloads.png" width="720" height="540" alt="PaperPort My Downloads screen with combined PDFs grouped by subject">
+      </figure>
     </div>
   </section>
 
