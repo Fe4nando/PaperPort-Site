@@ -7,7 +7,7 @@
 <link rel="icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --primary:#0066cc; --ink:#1d1d1f; --muted:#707070; --bg:#ffffff;
@@ -29,12 +29,13 @@
   .brand img{width:30px; height:30px; border-radius:8px}
   .brand strong{font-size:1.02rem}
   .updated{color:var(--muted); font-size:.85rem; margin:0 0 36px}
-  h1{font-size:48px; line-height:1.08; font-weight:600; letter-spacing:-.003em; margin:14px 0 6px}
-  h2{font-size:21px; font-weight:600; margin:36px 0 10px; letter-spacing:-.005em}
+  h1{font-size:56px; line-height:1.07; font-weight:700; letter-spacing:-.28px; margin:14px 0 6px}
+  h2{font-size:28px; line-height:1.14; font-weight:600; margin:44px 0 10px; letter-spacing:.007em}
   p, li{color:var(--ink); font-size:17px}
   ul{padding-left:20px}
-  .lead{font-size:1.05rem; color:var(--muted); border-top:1px solid var(--line); padding-top:24px; margin-top:8px}
-  .contact{color:var(--muted); font-size:.9rem; margin-top:40px; padding-top:24px; border-top:1px solid var(--line)}
+  .lead{font-size:21px; line-height:29px; letter-spacing:.011em; color:var(--muted); margin-top:8px}
+  .contact{color:var(--muted); font-size:.9rem; margin-top:44px}
+  @media(max-width:560px){h1{font-size:40px}}
 </style>
 </head>
 <body>
@@ -42,29 +43,12 @@
   <a class="back" href="index.html">← PaperPort</a>
   <div class="brand"><img src="icon.png" alt=""><strong>PaperPort</strong></div>
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated 27 August 2026</p>
+  <p class="updated">Last updated 20 December 2026</p>
 
   <p class="lead">PaperPort is a desktop application that runs entirely on your own computer. It has no
-  server of its own, no user database, and does not track or analyse how you use it. This
-  page explains the only two places any of your data touches something outside your
-  computer: signing in with Google, and downloading past papers from third-party mirrors.</p>
-
-  <h2>Signing in with Google</h2>
-  <p>If PaperPort offers a "Sign in with Google" option, it uses Google's standard sign-in
-  (OAuth 2.0) and requests only three pieces of information:</p>
-  <ul>
-    <li>Your name</li>
-    <li>Your email address</li>
-    <li>Your profile photo</li>
-  </ul>
-  <p>This is used for exactly one thing: showing your real name and photo in the app's
-  sidebar instead of your Windows username. PaperPort does not request access to your
-  Gmail, Drive, contacts, calendar, or anything else on your Google account, and never asks
-  for a password — Google's own sign-in page handles that, outside of PaperPort entirely.</p>
-  <p>Your sign-in session (an access token and a refresh token, so you don't have to sign in
-  every time) is saved in a small settings file on your own computer and is never sent
-  anywhere except back to Google to keep that session valid. Signing out, or uninstalling
-  PaperPort, removes it.</p>
+  server of its own, no user database, and does not track or analyse how you use it. There is no
+  sign-in and no account. This page explains the only place your computer talks to
+  anything outside it: downloading past papers from third-party mirrors.</p>
 
   <h2>Downloading past papers</h2>
   <p>When you download a paper, PaperPort connects your computer directly to one of a few
@@ -82,7 +66,7 @@
 
   <h2>Where your data lives</h2>
   <p>Entirely on your own computer: your downloaded papers in the folder you choose (see
-  Settings), and your Google session in PaperPort's local settings folder. Nothing is
+  Settings), and PaperPort's own preferences in its local settings folder. Nothing is
   uploaded by PaperPort at any point.</p>
 
   <h2>Changes to this policy</h2>
